@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: newstrace-api
+  namespace: provenance-ledger
+  labels:
+    app: newstrace-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: newstrace-api
+  template:
+    metadata:
+      labels:
+        app: newstrace-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: newstrace-api
+          image: ghcr.io/chiru9030/blockchain-news-source-tracer:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: newstrace-config
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
+          livenessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: provenance-data
+              mountPath: /app/data
+            - name: tmp-dir
+              mountPath: /tmp
+      volumes:
+        - name: provenance-data
+          emptyDir: {}
+        - name: tmp-dir
+          emptyDir: {}

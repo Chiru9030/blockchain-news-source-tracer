@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: newstrace-config
+  namespace: provenance-ledger
+data:
+  APP_ENV: "production"
+  PORT: "8080"
+  DATA_DIR: "/app/data"
+  LOG_LEVEL: "INFO"
+  GDELT_ENABLED: "true"
+  RATE_LIMIT_PER_MIN: "120"

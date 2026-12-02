@@ -1,109 +1,103 @@
-# Blockchain News Source Tracer & Provenance Verifier 📰🔗
+# NewsTrace — Blockchain News Source Tracer v1.0.0
 
-An automated news verification and provenance tracking pipeline that traces viral headlines back to their primary origin using Natural Language Processing (NLP), evaluates journalistic credibility, and anchors cryptographic verification receipts to an immutable decentralized ledger (**Polygon/Ethereum**).
+![Version](https://img.shields.io/badge/version-v1.0.0-7c3aed?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Ledger](https://img.shields.io/badge/Ledger-SHA--256%20Hash%20Chain%20%2B%20Polygon-10b981?style=for-the-badge)
+![Docker](https://img.shields.io/badge/Docker-Non--Root%20Read--Only-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-0ea5e9?style=for-the-badge)
 
----
-
-## 🌟 Key Features
-
-- **Automated Headline & Topic Tracing:** Queries live global news feeds via NewsAPI (with automated mock fallback for offline or zero-key execution).
-- **NLP Source & Provenance Analysis:** Evaluates article publication timestamps, publisher reputational weight, and lexical sentiment using `TextBlob`.
-- **Credibility Confidence Scoring:** Computes an objective score (0–100) determining the likelihood that a given article is the original source.
-- **Decentralized Ledger Anchoring:** Generates SHA-256 digital fingerprint receipts and submits them to the Polygon blockchain (with seamless simulated transaction fallback).
-- **Zero-Dependency Quick Testing:** Works instantly out of the box with built-in simulations if API keys are not provided.
+Decentralized **News Provenance Verifier & Cryptographic Lineage Ledger** built with **FastAPI**, **Asynchronous GDELT Doc 2.0 / NewsAPI Ingestion**, **Lexical Objectivity & Jaccard NLP Similarity Analysis**, and a **Tamper-Evident SHA-256 Hash Chain + Optional Polygon Web3 Anchoring**.
 
 ---
 
-## 🏗 Architecture & Flow
+## Live Interactive Demo
+
+![NewsTrace Provenance Demo](docs/demo.gif)
+
+<details>
+<summary>Full-Resolution NewsTrace Provenance Console Screenshot</summary>
+
+![NewsTrace Provenance Screenshot](docs/screenshot.png)
+
+</details>
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart LR
-    A["User Headline / Query"] --> B["NewsService\n(NewsAPI / Mock Fallback)"]
-    B --> C["SourceAnalyzer\n(TextBlob NLP & Provenance)"]
-    C --> D["Original Source Identified\n+ Confidence Score"]
-    D --> E["BlockchainManager\n(Polygon Ledger / Web3.py)"]
-    E --> F["Cryptographic Receipt\n& Transaction Hash"]
-```
-
-```
-finalproject/
-├── src/
-│   ├── news_service.py     # Live NewsAPI & simulated data fetcher
-│   ├── analyzer.py         # TextBlob NLP analysis & source ranking
-│   └── blockchain.py       # Web3 Polygon ledger integration & fallback
-├── main.py                 # CLI entrypoint
-├── requirements.txt        # Python dependencies
-└── .env.example            # Environment template
-```
-
-- **Language:** Python 3.9+
-- **NLP & Analysis:** TextBlob, Python Requests
-- **Blockchain:** Web3.py (Polygon Mainnet/Mumbai testnet ready)
-- **Configuration:** Python-Dotenv
-
----
-
-## 🚀 Quick Start
-
-### 1. Prerequisites
-- Python 3.9+
-
----
-
-### 2. Installation
-```bash
-# Clone the repository
-git clone https://github.com/Chiru9030/blockchain-news-source-tracer.git
-cd blockchain-news-source-tracer
-
-# Create and activate virtual environment
-python3 -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+    UI["NewsTrace Console (CSP + jQuery 3.7.1)"] -->|"Bearer JWT + Pydantic JSON"| API["FastAPI Gateway (app/api.py)"]
+    CLI["CLI Tracer (main.py)"] --> COL["Async News Collector (app/news_collector.py)"]
+    API -->|"HS256 Auth + RBAC + Rate Limit"| SEC["Security Layer (app/security.py)"]
+    API --> COL
+    COL -->|"Free Live Feed"| GDELT["GDELT Doc 2.0 API"]
+    COL -->|"Optional Keyed Feed"| NAPI["NewsAPI / Verified Fallback"]
+    COL --> NLP["Provenance & Lexical Analyzer (app/provenance_engine.py)"]
+    NLP --> LED["Blockchain Anchor Manager (app/blockchain_ledger.py)"]
+    LED --> DB[("SQLite WAL Chained Ledger\n(app/storage.py)")]
+    LED -->|"Optional Polygon RPC"| POLY["Polygon Proof-of-Stake"]
 ```
 
 ---
 
-### 3. Configuration (Optional)
+## Key Capabilities
+
+- **Chronological Origin & Lexical Scoring**: Sorts matching publications by UTC timestamp, computes Jaccard claim overlap, scores headline sensationalism/subjectivity cleanly without brittle dependencies, and applies wire-authority weighting.
+- **Zero-Key Live GDELT Doc 2.0 + NewsAPI + Deterministic Fallback**: Queries real live global articles via GDELT Doc 2.0 out of the box, supports optional `NEWS_API_KEY`, and degrades cleanly offline.
+- **Tamper-Evident Linked Block Chain**: Every verified provenance claim creates an immutable linked block (`prev_hash -> block_hash`) persisted in SQLite WAL and auditable end-to-end via `GET /api/verify-chain`.
+- **Production Security Controls**: Scrypt password hashing, HMAC-SHA256 JWT tokens, RBAC (`analyst` / `viewer`), sliding rate limiting, strict non-wildcard CORS, and zero `innerHTML` CSP UI.
+
+---
+
+## Tech Stack
+
+| Layer | Stack |
+| :--- | :--- |
+| **API & Async Runtime** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, HTTPX |
+| **News Feeds** | GDELT Doc 2.0 REST API, Optional NewsAPI, Offline Corpus Fallback |
+| **NLP & Provenance** | Deterministic Lexical Objectivity, Jaccard Token Similarity, Chronology Sorter |
+| **Cryptography & Ledger** | Canonical SHA-256 Digest Chaining, Optional Polygon EIP-155 Web3 Hook |
+| **Storage & UI** | SQLite WAL (`provenance.db`), jQuery 3.7.1 (SRI), CSP-Hardened Console |
+| **Deployment** | Non-Root Read-Only Docker (`UID 1000`), Compose, Kubernetes, Render, Ubuntu VM |
+
+---
+
+## Setup & Deployment
+
+### Local Development
 ```bash
 cp .env.example .env
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+python main.py
 ```
-*Note: If no `.env` or keys are provided, the system automatically runs in high-fidelity simulation mode.*
-
----
-
-### 4. Running the Tracer
-
-Trace any headline or query:
+Open `http://127.0.0.1:8080` and click **Demo Analyst Sign-In**, or run CLI mode:
 ```bash
-python3 main.py "Breakthrough in renewable solar cells"
+python main.py "Solid state battery breakthrough"
 ```
 
-**Example Output:**
+### Docker & Docker Compose
+```bash
+docker compose up --build -d
+curl -s http://127.0.0.1:8080/api/healthz
 ```
-🔍 Tracing source for: 'Breakthrough in renewable solar cells'...
 
-✅ Found 2 related articles.
-
-------------------------------------------------
-🏆 IDENTIFIED ORIGINAL SOURCE
-------------------------------------------------
-Source: Mock Source 2 - The Original
-Title:  AI Solves Everything
-Date:   2023-10-26T09:00:00Z
-URL:    http://mock2.com
-Confidence Score: 60/100
-------------------------------------------------
-
-🔗 Recording to Decentralized Ledger (Polygon)...
-Warning: No Blockchain connection (RPC URL missing). Using simulation.
-✅ Verified & Recorded!
-Transaction Hash: 0xb943226501bdeb43bf6de662786481a043d678dee9d0797ede38618c3328... (SIMULATED)
-```
+### Kubernetes, Render & VM
+- **Kubernetes**: `kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml -f k8s/deployment.yaml -f k8s/service.yaml`
+- **Render**: Blueprint defined in [render.yaml](render.yaml)
+- **Ubuntu VM**: Provision systemd service via [deploy/vm/bootstrap.sh](deploy/vm/bootstrap.sh)
 
 ---
 
-## 📄 License
+## Testing & Verification
+
+```bash
+pytest -v
+```
+Tests validate security headers, RBAC enforcement, chronological primary-source detection, subjectivity scoring, linked hash-chain integrity verification across restarts, and Pydantic bounds.
+
 Licensed under the [MIT License](LICENSE).

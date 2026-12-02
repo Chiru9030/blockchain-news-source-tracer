@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewsTrace v1.0 | Decentralized News Provenance &amp; Ledger</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">NT</div>
+        <div>
+          <div class="brand-row">
+            <h1>NewsTrace</h1>
+            <span class="pill pill-purple">POLYGON + HASH CHAIN v1.0</span>
+          </div>
+          <p class="subtitle">Chronological Origin Tracer &bull; Lexical Objectivity Scoring &bull; Tamper-Evident Receipts</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="chainPill" class="pill pill-muted">Ledger Pending</span>
+        <span id="userPill" class="pill pill-muted">Signed Out</span>
+        <button id="demoLoginBtn" class="btn btn-primary" type="button">Demo Analyst Sign-In</button>
+        <button id="verifyChainBtn" class="btn btn-secondary" type="button" disabled>Verify Chain</button>
+        <button id="logoutBtn" class="btn btn-ghost hidden" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="authCard" class="panel auth-banner">
+      <div>
+        <h2>Authenticate Provenance Analyst Session</h2>
+        <p class="muted small">Launch an authenticated Demo Analyst session to query GDELT / NewsAPI feeds and anchor SHA-256 verification blocks.</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <input id="loginUsername" type="text" placeholder="Username" autocomplete="username" required />
+        <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <section class="panel trace-card">
+      <form id="traceForm" class="trace-form">
+        <input id="queryInput" type="text" placeholder="Enter headline or claim (e.g. Quantum error correction breakthrough)" required />
+        <button id="traceBtn" class="btn btn-primary" type="submit" disabled>Trace &amp; Anchor Proof</button>
+      </form>
+      <div class="quick-topics">
+        <span class="muted small">Presets:</span>
+        <button class="chip preset-btn" type="button" data-q="Solid state battery breakthrough">Solid State Battery</button>
+        <button class="chip preset-btn" type="button" data-q="Quantum error correction threshold">Quantum Computing</button>
+        <button class="chip preset-btn" type="button" data-q="Mars subsurface water seismic discovery">Mars Discovery</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden">
+      <div class="kpi-grid">
+        <article class="panel kpi-card">
+          <span class="kpi-label">Identified Primary Origin</span>
+          <strong id="kpiOriginSource" class="kpi-value">--</strong>
+          <span id="kpiOriginDate" class="muted small">--</span>
+        </article>
+        <article class="panel kpi-card">
+          <span class="kpi-label">Provenance Confidence</span>
+          <strong id="kpiConfidence" class="kpi-value text-purple">--</strong>
+          <span id="kpiFeedMode" class="muted small">--</span>
+        </article>
+        <article class="panel kpi-card">
+          <span class="kpi-label">Corroborating Sources</span>
+          <strong id="kpiSourcesCount" class="kpi-value">--</strong>
+          <span id="kpiSubjectivity" class="muted small">--</span>
+        </article>
+        <article class="panel kpi-card">
+          <span class="kpi-label">Block Anchor Index</span>
+          <strong id="kpiBlockIdx" class="kpi-value text-green">--</strong>
+          <span id="kpiNetwork" class="muted small">--</span>
+        </article>
+      </div>
+
+      <article class="panel receipt-box">
+        <div class="panel-head">
+          <h3>Primary Headline &amp; Cryptographic Anchor</h3>
+          <span class="pill pill-ok">Immutable Receipt Anchored</span>
+        </div>
+        <h4 id="originTitle" class="origin-title">--</h4>
+        <div class="hash-row">
+          <span class="muted small">Block Hash:</span>
+          <code id="receiptBlockHash" class="mono">--</code>
+        </div>
+        <div class="hash-row">
+          <span class="muted small">Content Digest / Tx:</span>
+          <code id="receiptTxHash" class="mono">--</code>
+        </div>
+      </article>
+
+      <div class="split-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Chronological Propagation Timeline</h3>
+            <span class="pill pill-muted">Earliest to Downstream</span>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Verified Ledger History</h3>
+            <span id="chainIntegrityText" class="pill pill-muted">--</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Blk</th>
+                  <th>Query</th>
+                  <th>Primary Origin</th>
+                  <th>Conf.</th>
+                  <th>Block Hash</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    NewsTrace v1.0.0 &bull; Hardened FastAPI + NLP Lineage Analyzer + Tamper-Evident Hash Chain
+  </footer>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

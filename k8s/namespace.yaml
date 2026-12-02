@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: provenance-ledger
+  labels:
+    app.kubernetes.io/part-of: blockchain-news-source-tracer
